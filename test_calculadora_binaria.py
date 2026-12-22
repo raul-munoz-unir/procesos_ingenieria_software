@@ -1,5 +1,5 @@
 import unittest
-from CalculadoraBinaria import CalculadoraBinaria
+from calculadora_binaria import CalculadoraBinaria
 
 # Límites de un entero de 32 bits con signo
 MAXIMO = 2**31 - 1  #  2147483647
@@ -10,59 +10,56 @@ class TestCalculadora(unittest.TestCase):
     def setUp(self):
         self.calc = CalculadoraBinaria()
     def test_sumar_positivos(self):
-        assert self.calc.sumar(5, 3) == 8
+        self.assertEqual(self.calc.sumar(5, 3),8)
     
     
     def test_sumar_negativos(self):
-        assert self.calc.sumar(-5, -3) == -8
+        self.assertEqual(self.calc.sumar(-5, -3),-8)
     
     
     def test_sumar_positivo_y_negativo(self):
-        assert self.calc.sumar(5, -3) == 2
+        self.assertEqual(self.calc.sumar(5, -3), 2)
     
     
     def test_sumar_cero(self):
-        assert self.calc.sumar(7, 0) == 7
+        self.assertEqual( self.calc.sumar(7, 0),7)
     
     
     def test_sumar_desbordamiento(self):
         # Al pasar del máximo, da la vuelta al mínimo (como en un procesador de 32 bits)
-        assert self.calc.sumar(MAXIMO, 1) == MINIMO
+        self.assertEqual(self.calc.sumar(MAXIMO, 1),MINIMO)
     
     def test_negar_positivo(self):
-        assert self.calc.negar(5) == -5
+        self.assertEqual( self.calc.negar(5), -5)
     
     
     def test_negar_negativo(self):
-        assert self.calc.negar(-5) == 5
+        self.assertEqual(self.calc.negar(-5), 5)
     
     
     def test_negar_cero(self):
-        assert self.calc.negar(0) == 0
+        self.assertEqual(self.calc.negar(0), 0)
     
     
     def test_negar_minimo(self):
         # +2147483648 no cabe en 32 bits, así que el mínimo se queda igual
-        assert self.calc.negar(MINIMO) == MINIMO
+        self.assertEqual(self.calc.negar(MINIMO), MINIMO)
     
     
     def test_restar_positivos(self):
-        assert self.calc.restar(6, 3) == 3
+        self.assertEqual(self.calc.restar(6, 3), 3)
     
     
     def test_restar_resultado_negativo(self):
-        assert self.calc.restar(3, 6) == -3
+        self.assertEqual(self.calc.restar(3, 6), -3)
     
     
     def test_restar_negativo(self):
-        assert self.calc.restar(5, -3) == 8
+        self.assertEqual(self.calc.restar(5, -3),8)
     
     
     def test_restar_desbordamiento(self):
-        assert self.calc.restar(MINIMO, 1) == MAXIMO
-    
-    
-    # ---------- multiplicar ----------
+        self.assertEqual(self.calc.restar(MINIMO, 1), MAXIMO)
     
     
     def test_multiplicar_positivos(self):
@@ -86,9 +83,6 @@ class TestCalculadora(unittest.TestCase):
         assert self.calc.multiplicar(65536, 65536) == 0
     
     
-    # ---------- dividir (cociente, resto), truncando hacia cero ----------
-    
-    
     def test_dividir_exacta(self):
         assert self.calc.dividir(6, 3) == (2, 0)
     
@@ -107,7 +101,7 @@ class TestCalculadora(unittest.TestCase):
     
     
     def test_dividir_ambos_negativos(self):
-        assert self.calc.dividir(-7, -2) == (3, -1)
+        self.assertEqual(self.calc.dividir(-7, -2),(3, -1))
     
     
     def test_dividir_entre_cero(self):

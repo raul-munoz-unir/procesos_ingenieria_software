@@ -1,13 +1,16 @@
+"""
+clase genérica para calculadora binaria
+"""
 class CalculadoraBinaria:
     """Aritmética entera de 32 bits con signo, solo con operadores de bits."""
     MASCARA = 0xFFFFFFFF    # 32 bits a 1
     BIT_SIGNO = 0x80000000  # bit más significativo
- 
+
     def _con_signo(self, x):
         """Interpreta los 32 bits bajos de x en complemento a dos."""
         x &= self.MASCARA
         return ~(x ^ self.MASCARA) if x & self.BIT_SIGNO else x
- 
+
     def sumar(self, a, b):
         a &= self.MASCARA
         b &= self.MASCARA
@@ -16,13 +19,13 @@ class CalculadoraBinaria:
             a ^= b
             b = acarreo
         return self._con_signo(a)
- 
+
     def negar(self, a):
         return self.sumar(~a, 1)          # complemento a dos
- 
+
     def restar(self, a, b):
         return self.sumar(a, self.negar(b))
- 
+
     def multiplicar(self, a, b):
         a &= self.MASCARA
         b &= self.MASCARA
@@ -33,7 +36,7 @@ class CalculadoraBinaria:
             a = (a << 1) & self.MASCARA   # a * 2
             b >>= 1                       # b // 2
         return resultado
- 
+
     def dividir(self, a, b):
         """Devuelve (cociente, resto), truncando hacia cero."""
         a, b = self._con_signo(a), self._con_signo(b)
@@ -71,4 +74,3 @@ class CalculadoraBinaria:
         if a_negativo:
             resto = self.negar(resto)
         return self._con_signo(cociente), self._con_signo(resto)
-
