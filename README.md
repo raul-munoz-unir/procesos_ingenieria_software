@@ -1,2 +1,3 @@
 # procesos_ingenieria_software
-Asignatura del Grado Informática UNIR
+
+Carpeta principal de ejercicios prácticos para la asignatura de Procesos de Ingeniería del Software del Grado en Informática UNIR.
