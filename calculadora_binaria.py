@@ -1,6 +1,8 @@
 """
 clase genérica para calculadora binaria
 """
+
+
 class CalculadoraBinaria:
     """Aritmética entera de 32 bits con signo, solo con operadores de bits."""
     MASCARA = 0xFFFFFFFF    # 32 bits a 1
