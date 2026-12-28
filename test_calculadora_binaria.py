@@ -45,6 +45,10 @@ class TestNegar(BaseCalculadora):
     def test_negar_cero(self):
         self.assertEqual(self.calc.negar(0), 0)
 
+    def test_negar_dos_veces(self):
+        # Negar dos veces debe devolver el número original
+        self.assertEqual(self.calc.negar(self.calc.negar(123)), 123)
+    
     def test_negar_minimo(self):
         # +2147483648 no cabe en 32 bits, así que el mínimo se queda igual
         self.assertEqual(self.calc.negar(MINIMO), MINIMO)
@@ -64,7 +68,14 @@ class TestRestar(BaseCalculadora):
 
     def test_restar_desbordamiento(self):
         self.assertEqual(self.calc.restar(MINIMO, 1), MAXIMO)
+    
+    def test_restar_cero(self):
+        #Se añade test de restar 0
+        self.assertEqual(self.calc.restar(10, 0), 10)
 
+    def test_restar_mismo_numero(self):
+        #Se añade test de restar mismo número
+        self.assertEqual(self.calc.restar(123, 123), 0)
 
 class TestMultiplicar(BaseCalculadora):
     """Pruebas de la multiplicación."""
@@ -85,7 +96,12 @@ class TestMultiplicar(BaseCalculadora):
         # 65536 * 65536 = 2**32, que necesita 33 bits: los 32 bits bajos son 0
         self.assertEqual(self.calc.multiplicar(65536, 65536), 0)
 
+    def test_multiplicar_por_uno(self):
+        self.assertEqual(self.calc.multiplicar(123, 1), 123)
 
+    def test_multiplicar_por_menos_uno(self):
+        self.assertEqual(self.calc.multiplicar(123, -1), -123)
+        
 class TestDividir(BaseCalculadora):
     """Pruebas de la división (cociente, resto), truncando hacia cero."""
 
