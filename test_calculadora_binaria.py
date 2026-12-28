@@ -70,11 +70,11 @@ class TestRestar(BaseCalculadora):
         self.assertEqual(self.calc.restar(MINIMO, 1), MAXIMO)
     
     def test_restar_cero(self):
-        #Se añade test de restar 0
+        # Se añade test de restar 0
         self.assertEqual(self.calc.restar(10, 0), 10)
 
     def test_restar_mismo_numero(self):
-        #Se añade test de restar mismo número
+        # Se añade test de restar mismo número
         self.assertEqual(self.calc.restar(123, 123), 0)
 
 class TestMultiplicar(BaseCalculadora):
